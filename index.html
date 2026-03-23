@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Nosso Amor</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- Responsividade -->
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #fff3e0, #ffe0b2);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+      padding: 20px;
+    }
+    .card {
+      background: white;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+      text-align: center;
+      width: 100%;
+      max-width: 600px;
+    }
+    h1 {
+      color: #d84315;
+      font-size: 1.8em;
+    }
+    #versiculo {
+      font-size: 1.1em;
+      color: #333;
+      margin-top: 20px;
+      min-height: 80px;
+      line-height: 1.4em;
+    }
+    button {
+      margin-top: 25px;
+      padding: 12px 20px;
+      border: none;
+      border-radius: 8px;
+      background-color: #d84315;
+      color: white;
+      font-size: 1em;
+      cursor: pointer;
+      width: 100%;
+      max-width: 250px;
+    }
+    button:hover {
+      background-color: #bf360c;
+    }
+    .cursor {
+      display: inline-block;
+      width: 10px;
+      background-color: #333;
+      animation: blink 0.8s infinite;
+    }
+    @keyframes blink {
+      0% { opacity: 1; }
+      50% { opacity: 0; }
+      100% { opacity: 1; }
+    }
+
+    /* Ajustes para telas pequenas */
+    @media (max-width: 480px) {
+      h1 {
+        font-size: 1.4em;
+      }
+      #versiculo {
+        font-size: 1em;
+      }
+      .card {
+        padding: 15px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Para minha princesa💖</h1>
+    <p id="versiculo">Clique no botão para ver nossa mensagem</p>
+    <button onclick="mostrarVersiculo()">Mostrar Versículo</button>
+  </div>
+
+  <script>
+    const versiculos = [
+      "Eu sou do meu amado, e o meu amado é meu. (Cânticos 6:3)",
+      "Melhor é serem dois do que um, porque têm melhor recompensa do seu trabalho. (Eclesiastes 4:9)",
+      "Por isso, deixará o homem pai e mãe, e se unirá à sua mulher, e serão ambos uma só carne. (Gênesis 2:24)",
+      "Assim, já não são dois, mas uma só carne. Portanto, o que Deus uniu, ninguém separe. (Mateus 19:6)",
+      "Maridos, amem suas mulheres, assim como Cristo amou a igreja. (Efésios 5:25)",
+      "Acima de tudo, revistam-se do amor, que é o elo perfeito. (Colossenses 3:14)",
+      "Quem encontra uma esposa encontra algo excelente; recebeu uma bênção do Senhor. (Provérbios 18:22)",
+      "Acima de tudo, amem-se sinceramente uns aos outros. (1 Pedro 4:8)",
+      "Coloque-me como um selo sobre o seu coração, como um selo sobre o seu braço. (Cânticos 8:6-7)",
+      "Portanto, o que Deus uniu, ninguém separe. (Marcos 10:9)",
+      "O amor é paciente, o amor é bondoso. (1 Coríntios 13:4-7)"
+    ];
+
+    let timeoutId;
+
+    function mostrarVersiculo() {
+      clearTimeout(timeoutId);
+      const aleatorio = Math.floor(Math.random() * versiculos.length);
+      const texto = versiculos[aleatorio];
+      const elemento = document.getElementById("versiculo");
+      elemento.innerHTML = "";
+      let i = 0;
+
+      function digitar() {
+        if (i < texto.length) {
+          elemento.innerHTML += texto.charAt(i);
+          i++;
+          timeoutId = setTimeout(digitar, 50);
+        } else {
+          elemento.innerHTML += '<span class="cursor"></span>';
+        }
+      }
+      digitar();
+    }
+  </script>
+</body>
+</html>
